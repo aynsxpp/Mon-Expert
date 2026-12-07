@@ -38,7 +38,11 @@ begin
     'em', left(coalesce(p_info->>'em', ''), 70),
     'py', left(coalesce(p_info->>'py', ''), 70),
     'ce', ce,
-    'a',  av
+    'a',  av,
+    'cars', case when jsonb_typeof(p_info->'cars') = 'array' then (
+      select coalesce(jsonb_agg(left(x, 60)), '[]'::jsonb)
+      from (select jsonb_array_elements_text(p_info->'cars') as x limit 6) t
+    ) else '[]'::jsonb end
   );
 
   update public.players

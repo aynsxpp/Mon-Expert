@@ -10,7 +10,7 @@
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Expert-comptable stagiaire</title>
+<title>MonExpert v0.1.3 — Expert-comptable</title>
 <script>
 window.CABINET_CONFIG={
  url:"https://jkkwhabobkhhejwrbzox.supabase.co",
@@ -138,7 +138,7 @@ section{padding:.85rem;margin-bottom:.7rem}
 <div id="ov" hidden></div>
 <script>
 (()=>{
-const KEY="cabinet-sim-v12",FEE=1500000;
+const KEY="cabinet-sim-v12",FEE=1500000; // v13 features kept under same key with migration
 const A={"101":"Capital social","244":"Matériel et mobilier","401":"Fournisseurs","411":"Clients","422":"Personnel, rémunérations dues","481":"Fournisseurs d’investissements","521":"Banques","571":"Caisse","601":"Achats de marchandises","605":"Autres achats","622":"Locations et charges locatives","661":"Rémunérations directes du personnel national","701":"Ventes de marchandises","706":"Services vendus","162":"Emprunts","625":"Primes d’assurance","627":"Publicité","631":"Frais bancaires","245":"Matériel de transport"};
 const OPS=[["Achat de marchandises à crédit chez un fournisseur","601","401"],["Vente de marchandises à crédit à un client","411","701"],["Règlement par virement d’une facture fournisseur","401","521"],["Encaissement par virement de la facture d’un client","521","411"],["Paiement du loyer du mois par virement","622","521"],["Achat de fournitures de bureau payées en espèces","605","571"],["Apport en capital des associés versé en banque","521","101"],["Achat d’un ordinateur de bureau à crédit","244","481"],["Constatation des salaires du mois","661","422"],["Facturation à crédit d’une prestation de services","411","706"],["Paiement de la prime d’assurance par virement","625","521"],["Dépense de publicité réglée par virement","627","521"],["Frais bancaires prélevés par la banque","631","521"],["Obtention d’un emprunt bancaire","521","162"],["Remboursement du capital d’un emprunt par virement","162","521"],["Retrait d’espèces à la banque pour alimenter la caisse","571","521"],["Versement d’espèces en banque","521","571"],["Vente de marchandises encaissée en espèces","571","701"],["Paiement des salaires par virement","422","521"],["Achat d’un véhicule à crédit","245","481"]];
 const DOM=[["cg","Comptabilité générale",0],["ca","Comptabilité approfondie",0],["mgt","Management",5],["eco","Économie",5],["mis","Missions clients",10],["dro","Droit OHADA",12],["eng","Anglais",15],["fis","Fiscalité",20],["ctr","Contrôle de gestion et budgets",30],["fin","Finance",40],["aud","Audit interne et externe",30],["ifrs","Normes IFRS",50]];
@@ -333,11 +333,13 @@ const CONF=[["Forum des experts-comptables de l’UEMOA","Dakar","Sénégal",35,
 const COLM=[["Tu viens déjeuner avec nous à la cantine ?",[["Y aller (−3 000 FCFA)",{r:6,md:3,cash:-3000}],["Décliner",{r:-2}]]],["Tu peux m’aider à finir mon dossier avant 17 h ?",[["Aider (−6 énergie)",{r:8,rep:1,ap:-6}],["Pas le temps",{r:-4}]]],["Tu as entendu ce qui s’est passé avec le chef ce matin ?",[["Écouter",{r:3,rep:-1}],["Changer de sujet",{r:-1,rep:1}]]],["On organise un pot pour un anniversaire, tu cotises ?",[["Cotiser 5 000 FCFA",{r:5,cash:-5000}],["Je suis fauché",{r:-3}]]],["J’ai fait une erreur sur un dossier, tu peux ne rien dire au chef ?",[["Couvrir",{r:8,rep:-3}],["Conseiller d’avouer",{r:-2,rep:2}]]],["Tu as des astuces sur la clôture annuelle ? Je bloque.",[["Partager tes notes (−4 énergie)",{r:5,ap:-4}],["Dire que tu cherches aussi",{r:1}]]],["Le chef cherche quelqu’un pour un dossier urgent ce week-end…",[["Se porter volontaire (−8 énergie)",{rep:4,md:-5,ap:-8}],["Laisser passer",{rep:-2}]]],["Je compte sur vous pour finir le dossier de la société X avant jeudi.",[["Confirmer (−4 énergie)",{rep:2,ap:-4}],["Demander un délai",{rep:-2,md:2}]]],["Bon travail sur le dernier dossier. Gardez ce niveau.",[["Remercier",{rep:1,md:3}],["Dire que c’est le travail d’équipe",{rep:2,r:2}]]],["Réunion client demain à 8 h, soyez présent(e) en tenue soignée.",[["Être présent(e) (−5 énergie)",{rep:3,ap:-5}],["Prétexter un empêchement",{rep:-4}]]]];
 const VM=[["Message envoyé : NAME répond avec le sourire.","NAME vous répond avec un GIF et un « merci ! ».","NAME est occupé(e) mais promet un café.","NAME répond longuement : ça fait plaisir.","NAME met un cœur sur votre message."],["Appel : NAME est ravi(e) de vous entendre.","Appel court : NAME vous raconte sa journée.","NAME décroche tout de suite et vous fait rire.","NAME rappelle plus tard : la conversation est chaleureuse.","L’appel avec NAME dure longtemps : bonne humeur garantie."],["Vous prenez des nouvelles de NAME : la conversation fait du bien.","NAME vous confie un souci : vous le/la réconfortez.","Vous partagez un repas avec NAME : la relation se renforce.","NAME vous remercie d’avoir pensé à lui/elle.","Vous passez un moment avec NAME : de bons souvenirs."]];
 const XB=["bc","ia","pp","vs","cf","ng","fa","cq","cm"];
-const XA=["fr","bld","bld0","bn","hire","fire","upg","ren","net","ce","eT","eC"];
+const XA=["fr","bld","bld0","bn","hire","fire","upg","ren","net","ce","eT","eC","courtLaw","courtJudge"];
 function svN(v){return v<=1.05?"bienveillant":v<=1.3?"exigeant":"très exigeant"}
 const PERS=[["Maman","Famille",80],["Séry (grand frère)","Famille",65],["Tantie Adjoua","Famille",60],["Kader (cousin)","Famille",50],["Désiré (ami d’enfance)","Ami",55],["Nadège (amie)","Ami",50]];
 const TZ=["Alors, on ne répond plus aux anciens ? 😅","Toujours au bureau jusqu’à minuit, l’expert-comptable ?","On te voit moins : le travail t’a avalé ?","J’ai parlé de toi à un ami : il cherche un bon comptable.","C’est quand le prochain repas en famille ? On t’attend !","Tu as vu les nouvelles ? Il paraît que les barèmes changent…","Alors, l’expert-comptable, tu as oublié ta famille ?","On t’a vu en costume… tu te prends pour le président ?","Toujours dans tes bilans ? Réponds-moi, j’ai une blague !","Tu comptes l’argent des autres, mais le tien, tu le comptes aussi ?","Les chiffres, ça ne remplace pas un bon maquis !","Quand est-ce que tu m’invites à manger ?","J’ai dit à tout le quartier que tu es bientôt expert-comptable. Ne me fais pas honte !"];
 const DR={4:.0035,8:.0045,12:.0055};
+const CARS=[["Toyota Yaris d’occasion",2500000,1800000],["Hyundai i10 neuve",4500000,3200000],["Toyota Corolla",8500000,6000000],["Mercedes Classe A",18000000,12000000],["Range Rover Sport",45000000,28000000],["Porsche Cayenne",75000000,45000000]];
+const LAWYERS=[["Me. Koné (débutant)",50000,35],["Me. Traoré (confirmé)",150000,55],["Me. Ouattara (spécialiste OHADA)",350000,75],["Me. Diallo (pénaliste renommé)",800000,90],["Me. International Partners",2000000,95]];
 const APPS=[["ctc","📇","Contacts","#34c759"],["msg","💬","Messages","#30b0c7"],["bnk","🏦","Banque","#2f6b5e"],["job","💼","Offres et emploi","#ff9f0a"],["act","🎯","Activité","#af52de"],["per","👤","Perso","#5856d6"],["car","📈","Carrière","#ff375f"],["cls","🏆","Classement","#c9a227"],["jrn","📰","Journal","#8e8e93"]];
 function orgOf(i){
  const c=CAB[i],o=[];
@@ -418,9 +420,9 @@ function newTasks(c){
  return[0,1,2,3,4,5].map(i=>{let q,n=0;do{q=make(ds[i%ds.length],lvl(c))}while(n++<8&&seen.indexOf(q.t)>=0);seen.push(q.t);if(seen.length>40)seen.shift();return{q:q,done:false}});
 }
 /* day = numéro de semaine */
-function fresh(){return{v:12,intro:true,day:1,cash:300000,c:0,n:0,tk:newTasks(0),cur:-1,ev:null,evd:0,fd:-99,rt:0,ex:null,won:false,out:false,lose:null,tab:6,crea:0,ch:{g:"h",sk:2,ey:0,ec:0,mo:0,ea:1,tt:[],hr:1,hc:0,ol:0,ax:[],ot:0,oc:0,nm:"",ln:"",bd:0,br:1,lp:0,es:0,ik:0},cp:0,q:0,nf:1,hg:0,imp:0,off:pick(OFF,4),vie:{co:pick(CO,3),bo:pick(BO,2),am:pick(AMB,3)},used:[],ap:100,rep:50,rel:50,md:70,ok:0,ko:0,bk:0,dr:null,pc:"tn",job:2,stg:0,fw2:0,ap2:[],of2:[],nt:[],nid:0,bo:[],dat:[],ln:null,ph:{a:"",s:-1,t:0,da:100000},ct:PERS.map(x=>({n:x[0],t:x[1],g:x[1],r:x[2],d:0,dw:0,w:-1,q:-1,m:""})).concat(orgOf(2)),log:[],gr:0,ec:0,own:null,bld:0,cv:{ce:[],cp:null,en:"",ew:-9},ens:20,n65:0,fr:null,jo:{l:[0,1,2,3,4,5],i:[12,13,14,15],c:[0,1,2],t:3},doc:{pp:-1,vs:{}},nb:0,nw:-9,cf:-99,cx:1}}
+function fresh(){return{v:13,intro:true,day:1,cash:300000,c:0,n:0,tk:newTasks(0),cur:-1,ev:null,evd:0,fd:-99,rt:0,ex:null,won:false,out:false,lose:null,tab:6,crea:0,ch:{g:"h",sk:2,ey:0,ec:0,mo:0,ea:1,tt:[],hr:1,hc:0,ol:0,ax:[],ot:0,oc:0,nm:"",ln:"",bd:0,br:1,lp:0,es:0,ik:0},cp:0,q:0,nf:1,hg:0,imp:0,off:pick(OFF,4),vie:{co:pick(CO,3),bo:pick(BO,2),am:pick(AMB,3)},used:[],ap:100,rep:50,rel:50,md:70,ok:0,ko:0,bk:0,dr:null,pc:"tn",job:2,stg:0,fw2:0,ap2:[],of2:[],nt:[],nid:0,bo:[],dat:[],ln:null,ph:{a:"",s:-1,t:0,da:100000},ct:PERS.map(x=>({n:x[0],t:x[1],g:x[1],r:x[2],d:0,dw:0,w:-1,q:-1,m:""})).concat(orgOf(2)),log:[],gr:0,ec:0,own:null,bld:0,cv:{ce:[],cp:null,en:"",ew:-9},ens:20,n65:0,fr:null,jo:{l:[0,1,2,3,4,5],i:[12,13,14,15],c:[0,1,2],t:3},doc:{pp:-1,vs:{}},nb:0,nw:-9,cf:-99,cx:1,cars:[],inv:[],courtLosses:0,court:null}}
 function load(){
- try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&d.v===12&&Array.isArray(d.tk)&&Array.isArray(d.log)&&Array.isArray(d.ct)&&Array.isArray(d.nt))return d}catch(x){}
+ try{const d=JSON.parse(localStorage.getItem(KEY));if(d&&(d.v===12||d.v===13)&&Array.isArray(d.tk)&&Array.isArray(d.log)&&Array.isArray(d.ct)&&Array.isArray(d.nt)){d.v=13;if(!Array.isArray(d.cars))d.cars=[];if(!Array.isArray(d.inv))d.inv=[];if(d.courtLosses==null)d.courtLosses=0;if(d.court===undefined)d.court=null;return d}}catch(x){}
  return null;
 }
 let s=load()||fresh();
@@ -786,7 +788,7 @@ function toastTick(){
 function cabPrice(){const o=s.own;if(!o)return 0;const base=BLD[o.sz]*LOC[o.l][1];return Math.max(1000,Math.round(base*(.45+o.pr/200+Math.min(s.c,100)/250+Math.min((o.mk||[]).length,8)*.02)/1000)*1000)}
 function sellAsk(direct){
  const p=cabPrice();
- if(!window.confirm((direct?"Vous allez abandonner votre cabinet.":"Pour postuler ailleurs, vous devez abandonner votre cabinet.")+" Il sera vendu "+money(p)+" selon sa réputation, sa taille et vos compétences. Continuer ?"))return false;
+ if(!window.confirm((direct?"Mettre votre cabinet sur le marché ?":"Pour postuler ailleurs, vous devez abandonner votre cabinet.")+" Il sera vendu "+money(p)+" selon sa réputation, sa taille et vos compétences. Continuer ?"))return false;
  sellCab(p);return true;
 }
 function sellCab(p){
@@ -805,9 +807,11 @@ function actH(){
 /* --- patrimoine et classement --- */
 function wealth(){
  let w=(+s.cash||0)+(+s.bk||0)+(s.dat||[]).reduce((a,d)=>a+(+d.a||0),0)-(s.ln?(+s.ln.p||0)*(+s.ln.n||0):0)+(s.own?cabPrice():0);
+ if(Array.isArray(s.cars))w+=s.cars.reduce((a,c)=>a+(+c.v||0),0);
+ if(Array.isArray(s.inv))w+=s.inv.reduce((a,i)=>a+(+i.v||0),0);
  return Math.max(-9e12,Math.min(9e12,Math.round(w)));
 }
-function pinfo(){const j=jobPlace();return{g:(GR[s.gr]||[""])[0]||"",c:Math.floor(s.c||0),w:s.day||0,o:s.own?1:0,e:s.ec?1:0,a:safeCh(s.ch),ce:certNames(),em:j?j.n:"",py:j?j.p:""}}
+function pinfo(){const j=jobPlace();return{g:(GR[s.gr]||[""])[0]||"",c:Math.floor(s.c||0),w:s.day||0,o:s.own?1:0,e:s.ec?1:0,a:safeCh(s.ch),ce:certNames(),em:j?j.n:"",py:j?j.p:"",cars:(s.cars||[]).map(c=>c.n).slice(0,6)}}
 function syncProfile(force){
  if(!ON||!AC||s.intro)return;
  if(!force&&Date.now()-lastPf<60000)return;
@@ -841,7 +845,7 @@ function clsH2(){
  const tabs='<div class="chips" style="margin:.1rem 0 .3rem">'+[[0,"Classement"],[1,"Recherche de joueurs"]].map(x=>'<button class="chip'+(CLS.tab===x[0]?" on":"")+'" data-a="clst" data-k="'+x[0]+'">'+x[1]+'</button>').join("")+'</div>';
  if(CLS.sel){
   const p=CLS.sel,i=p.i||{};
-  return'<button class="chip" data-a="clsb">‹ Retour</button><section><div style="display:flex;gap:.7rem;align-items:center"><span class="pav big">'+avHtml(i.a,120)+'</span><div><h2 style="margin:.1rem 0">'+esc(p.n)+'</h2><p class="mut" style="margin:0">Rang n° '+(p.r||"?")+'</p></div></div><p>Patrimoine : <b>'+money(p.w)+'</b><br>'+(i.e?"Expert-comptable diplômé":"Expert-comptable stagiaire")+(i.g?" · "+esc(i.g):"")+'<br>Compétence : '+(i.c||0)+' % · Semaine '+(i.w||0)+(i.o?'<br>Dirige son propre cabinet':"")+(i.em?'<br>Entreprise : <b>'+esc(i.em)+'</b>':'<br>Sans poste actuellement')+(i.py?'<br>Pays : <b>'+esc(i.py)+'</b>':"")+'</p>'+(Array.isArray(i.ce)&&i.ce.length?'<p><b>Certifications</b></p><ul>'+i.ce.map(c=>'<li>Certifié '+esc(c)+'</li>').join("")+'</ul>':'<p class="mut">Aucune certification.</p>')+'</section>';
+  return'<button class="chip" data-a="clsb">‹ Retour</button><section><div style="display:flex;gap:.7rem;align-items:center"><span class="pav big">'+avHtml(i.a,120)+'</span><div><h2 style="margin:.1rem 0">'+esc(p.n)+'</h2><p class="mut" style="margin:0">Rang n° '+(p.r||"?")+'</p></div></div><p>Patrimoine : <b>'+money(p.w)+'</b><br>'+(i.e?"Expert-comptable diplômé":"Expert-comptable stagiaire")+(i.g?" · "+esc(i.g):"")+'<br>Compétence : '+(i.c||0)+' % · Semaine '+(i.w||0)+(i.o?'<br>Dirige son propre cabinet':"")+(i.em?'<br>Entreprise : <b>'+esc(i.em)+'</b>':'<br>Sans poste actuellement')+(i.py?'<br>Pays : <b>'+esc(i.py)+'</b>':"")+'</p>'+(Array.isArray(i.ce)&&i.ce.length?'<p><b>Certifications</b></p><ul>'+i.ce.map(c=>'<li>Certifié '+esc(c)+'</li>').join("")+'</ul>':'<p class="mut">Aucune certification.</p>')+(Array.isArray(i.cars)&&i.cars.length?'<p><b>Véhicules</b></p><ul>'+i.cars.map(c=>'<li>'+esc(c)+'</li>').join("")+'</ul>':'')+'</section>';
  }
  let h=tabs;
  if(CLS.tab===0){
@@ -1139,6 +1143,13 @@ function nextWeek(){
  if(J)s.stg++;else s.md-=3;
  s.coAct=0;s.day++;
  if(J&&!s.own&&s.day%4===1){const p=sal();s.cash+=p;note("salaire du mois : "+money(p)+".");ntf("bnk","Banque","Virement reçu : votre salaire de "+money(p)+" est crédité sur votre compte.");bankOffer(p)}
+ if(Array.isArray(s.inv)&&s.inv.length){
+  s.inv.forEach(iv=>{
+   const chg=(Math.random()-.45)*.12; // slight positive bias
+   const nv=Math.max(Math.round(iv.v*(1+chg)),Math.round(iv.p*.3));
+   if(nv!==iv.v){const d=nv-iv.v;iv.v=nv;if(Math.abs(d)>=50000)note("Votre investissement « "+iv.n+" » "+(d>0?"gagne":"perd")+" "+money(Math.abs(d))+".");}
+  });
+ }
  phoneWeek();jobRoll();certWeek();promo();ownWeek();
  lim();
  if(J&&!s.own&&s.rep>0&&s.rep<=25&&Math.random()<.5)ntf("job",J.chef,"Je ne suis pas satisfait de votre travail. Redressez la barre rapidement.");
@@ -1440,9 +1451,11 @@ function ctcH(){
  if(s.job>=0){h+='<h3>Organigramme · '+CAB[s.job].n+'</h3>';s.ct.forEach((c,i)=>{if(c.g==="Cabinet")h+=ctRow(c,i)});h+='<p class="mut">Vous : expert-comptable stagiaire, au bas de l’organigramme.</p>'}
  else h+='<h3>Cabinet</h3><p class="mut">Sans cabinet : ni chef ni collègues. Cherchez un poste dans Emplois.</p>';
  h+='<h3>Famille</h3>';s.ct.forEach((c,i)=>{if(c.g==="Famille")h+=ctRow(c,i)});
+ const fam=s.ct.filter(c=>c.g==="Famille"||c.g==="Ami"),canBulk=fam.some(c=>c.w!==s.day);
+ h+='<div style="margin:.5rem 0">'+pbt("bulkNews",0,0,"Prendre des nouvelles de tout le monde (25 énergie · 30 000 FCFA)",!canBulk||s.ap<25||s.cash<30000)+'</div>';
  h+='<h3>Amis</h3>';s.ct.forEach((c,i)=>{if(c.g==="Ami")h+=ctRow(c,i)});
  h+='<h3>Réseau professionnel</h3>';s.ct.forEach((c,i)=>{if(c.g==="Réseau")h+=ctRow(c,i)});
- return h+'<p class="mut">Une action par contact et par semaine. Sans nouvelles, la relation s’affaiblit.</p>';
+ return h+'<p class="mut">Une action par contact et par semaine. Sans nouvelles, la relation s’affaiblit. Le bouton « tout le monde » touche Famille + Amis en une fois.</p>';
 }
 function msgH(){
  const L=s.nt.filter(n=>n.a==="msg");
@@ -1465,6 +1478,13 @@ function bnkH(){
  h+='<p class="mut">Ouvrir un dépôt : l’argent est bloqué jusqu’à l’échéance.</p><div class="chips">'+[50000,100000,200000].map(a=>'<button class="chip'+(da===a?" on":"")+'" data-a="da" data-k="'+a+'">'+fmt(a)+'</button>').join("")+'</div>'+[4,8,12].map(t=>pbt("dat",t,0,"Placer "+money(da)+" sur "+t+" semaines à "+pc((DR[t]*100).toFixed(2))+" % par semaine",s.cash<da)).join("")+'</section>';
  h+='<section><h2>Crédit personnel</h2>'+(s.ln?'<p>Reste à rembourser : <b>'+money(s.ln.a)+'</b> en '+s.ln.n+' échéances de '+money(s.ln.p)+'.</p>':'<p class="mut">Environ 0,8 % par semaine, remboursement en 12 semaines. Réservé aux personnes qui ont un emploi.</p>'+[100000,300000,500000].map(a=>pbt("ln",0,a,"Emprunter "+money(a),s.job<0)).join(""))+'</section>';
  h+='<section><h2>Livret : déposer ou retirer</h2><div class="g2"><div>'+A4.map((a,i)=>pbt("bk",0,i+1,"Déposer "+lab(a),s.cash<=0||(a!==Infinity&&s.cash<a))).join("")+'</div><div>'+A4.map((a,i)=>pbt("bk",0,i+5,"Retirer "+lab(a),s.bk<=0||(a!==Infinity&&s.bk<a))).join("")+'</div></div><label class="mut">Montant libre (FCFA)</label><input id="bkm" type="number" min="0" placeholder="Ex. 75000" value="'+(s.ph.bkm||"")+'" style="width:100%;font:inherit;padding:.5rem;border:1px solid var(--line);border-radius:.5rem;background:var(--bg);color:var(--ink);margin:.3rem 0"><div class="g2">'+pbt("bc","d",0,"Déposer ce montant",s.cash<=0)+pbt("bc","w",0,"Retirer ce montant",s.bk<=0)+'</div></section>';
+ h+='<section><h2>Véhicules (biens visibles)</h2><p class="mut">Achetez une voiture pour augmenter votre patrimoine visible dans le classement et votre profil. Valeur de revente estimée indiquée.</p>';
+ if((s.cars||[]).length)h+=(s.cars||[]).map((c,i)=>'<p><b>'+c.n+'</b> · valeur ~ '+money(c.v)+' '+pbt("sellCar",0,i,"Vendre",false)+'</p>').join("");
+ else h+='<p class="mut">Aucun véhicule pour l’instant.</p>';
+ h+=CARS.map((c,i)=>pbt("buyCar",0,i,"Acheter "+c[0]+" — "+money(c[1])+" (valeur "+money(c[2])+")",s.cash<c[1]||(s.cars||[]).some(x=>x.n===c[0]))).join("")+'</section>';
+ h+='<section><h2>Investissements</h2><p class="mut">Placez de l’argent dans des actifs risqués. Rendement possible chaque semaine, avec risque de perte.</p>';
+ if((s.inv||[]).length)h+=(s.inv||[]).map((iv,i)=>'<p><b>'+iv.n+'</b> · valeur actuelle '+money(iv.v)+' '+pbt("sellInv",0,i,"Revendre",false)+'</p>').join("");
+ h+=[[ "Parts de fonds UEMOA",500000],["Actions locales (BRVM)",1000000],["Immobilier locatif (part)",5000000]].map((iv,i)=>pbt("buyInv",0,i,"Investir "+money(iv[1])+" dans "+iv[0],s.cash<iv[1])).join("")+'</section>';
  h+='<section><h2>Les conseils du banquier</h2><details><summary>Qu’est-ce qu’un taux d’intérêt ?</summary><p class="mut">C’est le prix de l’argent : la banque vous verse un pourcentage de votre épargne, ou vous en demande un quand vous empruntez.</p></details><details><summary>Qu’est-ce qu’un dépôt à terme ?</summary><p class="mut">Vous bloquez une somme pour une durée fixe. En échange, le taux est plus élevé que sur le livret, mais vous ne pouvez pas y toucher avant l’échéance.</p></details><details><summary>Comment fonctionne un crédit ?</summary><p class="mut">Vous recevez une somme maintenant et vous la rendez par échéances, avec des intérêts. Un retard coûte des pénalités : n’empruntez que ce que vous pouvez rembourser.</p></details><details><summary>Pourquoi garder une épargne de précaution ?</summary><p class="mut">Elle couvre les imprévus et vos charges quand l’argent en poche manque. Attention : plus vous avez d’argent, plus on vous sollicite.</p></details></section>';
  return h;
 }
@@ -1592,8 +1612,25 @@ function ownWeek(){const o=s.own;if(!o)return;
 }
 function xa(a,k,g){const o=s.own;
  if(a==="fr"){const f=s.fr;s.ev=null;if(k===1){s.rep=Math.min(100,s.rep+2);note("vous refusez une proposition frauduleuse.");return}
-  if(Math.random()<f[2]){const pen=Math.min(s.cash,f[1]*2);s.cash-=pen;s.rep=Math.max(1,s.rep-40);s.md-=25;if(f[1]>=5e6||Math.random()<.35){s.out=true;note("fraude découverte.")}else note("fraude découverte : sanction de "+money(pen)+".")}
+  if(Math.random()<f[2]){s.ev="court";s.court={amt:f[1],pen:Math.min(s.cash+s.bk,f[1]*2.5),law:-1,losses:s.courtLosses||0};note("fraude découverte ! Vous devez comparaître devant le juge.");}
   else{s.cash+=f[1];note("fraude non détectée : +"+money(f[1])+".")}lim();return}
+ if(a==="courtLaw"){if(!s.court||s.court.law>=0)return;const lw=LAWYERS[k];if(s.cash<lw[1])return;s.cash-=lw[1];s.court.law=k;note("Vous engagez "+lw[0]+" pour "+money(lw[1])+".");lim();return}
+ if(a==="courtJudge"){
+  if(!s.court||s.court.law<0)return;
+  const lw=LAWYERS[s.court.law],winChance=lw[2]/100;
+  s.ev=null;
+  if(Math.random()<winChance){
+   note("Le juge vous acquitte grâce à votre avocat. Vous échappez à la radiation cette fois.");
+   s.rep=Math.max(10,s.rep-10);s.md-=5;
+  }else{
+   const pen=s.court.pen;s.cash=Math.max(0,s.cash-pen);if(s.cash<pen&&s.bk>0){const t=Math.min(s.bk,pen-s.cash);s.bk-=t;s.cash+=t;s.cash-=pen;}
+   s.rep=Math.max(1,s.rep-35);s.md-=20;
+   s.courtLosses=(s.courtLosses||0)+1;
+   note("Vous perdez devant le juge. Amende "+money(pen)+". Défaites judiciaires : "+s.courtLosses+"/3.");
+   if(s.courtLosses>=3){s.out=true;s.lose="radiation";note("Trois défaites devant le juge : vous êtes radié de la profession.");}
+  }
+  s.court=null;lim();return
+ }
  if(a==="bn"){s.bld=1;return}
  if(a==="bld0"){s.bld=0;return}
  if(a==="bld"){const l=LOC[+g],c=Math.round(BLD[k]*l[1]);if(s.cash<c)return;s.cash-=c;
@@ -1623,7 +1660,19 @@ function xa(a,k,g){const o=s.own;
  lim();
 }
 const xb=(a,k,g,l,off)=>'<button class="row" data-a="'+a+'" data-k="'+k+'"'+(g!==undefined?' data-g="'+g+'"':"")+(off?" disabled":"")+'>'+l+'</button>';
-function frH(){const f=s.fr;return'<section><h2>Proposition douteuse</h2><p>'+f[0]+'. Gain possible : <b>'+money(f[1])+'</b> · risque estimé : <b>'+Math.round(f[2]*100)+' %</b>. Si c’est découvert : sanction, perte de réputation et radiation possible.</p><button class="opt" data-a="fr" data-k="0">Accepter</button><button class="opt" data-a="fr" data-k="1">Refuser</button></section>'}
+function frH(){const f=s.fr;return'<section><h2>Proposition douteuse</h2><p>'+f[0]+'. Gain possible : <b>'+money(f[1])+'</b> · risque estimé : <b>'+Math.round(f[2]*100)+' %</b>. Si c’est découvert : vous passerez devant le juge avec un avocat. Trois défaites = radiation.</p><button class="opt" data-a="fr" data-k="0">Accepter</button><button class="opt" data-a="fr" data-k="1">Refuser</button></section>'}
+function courtH(){
+ const c=s.court;if(!c)return"";
+ let h='<section><h2>Devant le juge</h2><p>On vous accuse d’avoir tenté une opération frauduleuse d’environ <b>'+money(c.amt)+'</b>. Amende possible : jusqu’à <b>'+money(c.pen)+'</b>. Défaites antérieures : <b>'+(s.courtLosses||0)+'/3</b> (à 3 = radiation).</p>';
+ if(c.law<0){
+  h+='<p><b>Choisissez un avocat</b> (compétence = chance de gagner) :</p>';
+  LAWYERS.forEach((lw,i)=>{h+='<button class="opt" data-a="courtLaw" data-k="'+i+'"'+(s.cash<lw[1]?" disabled":"")+'>'+lw[0]+' — '+money(lw[1])+' · compétence '+lw[2]+' %</button>';});
+ }else{
+  const lw=LAWYERS[c.law];
+  h+='<p>Votre avocat : <b>'+lw[0]+'</b> (compétence '+lw[2]+' %). Cliquez pour le jugement.</p><button class="btn" data-a="courtJudge">Passer devant le juge</button>';
+ }
+ return h+'</section>';
+}
 function nmOk(){return!!((s.ch.nm||"").trim()&&(s.ch.ln||"").trim())}
 function pn(){return((s.ch.nm||"")+" "+(s.ch.ln||"").toUpperCase()).trim()||"Stagiaire"}
 function vm(c,k){return VM[k][rnd(5)].split("NAME").join(c.n)}
@@ -1742,7 +1791,7 @@ function render(){
  if(s.tab===6)h+=homeH();else if(s.tab!==9)h+='<div class="stats">'
   +'<div><small>Stage</small><b>Année '+an+', sem. '+jr+'</b></div>'+bar("Énergie",s.ap,s.ap+" / 100")+bar("Compétence",s.c,s.c.toFixed(1).replace(".",",")+" %")
   +'<div><small>Trésorerie</small><b>'+money(s.cash)+'</b>'+(s.bk?'<small>Livret '+money(s.bk)+'</small>':'')+'</div>'+bar(oc("Chef du cabinet"),s.rep,s.rep+" %")+bar(oc("Collègues"),s.rel,s.rel+" %")+bar("Moral",s.md,s.md+" %")+'<div><small>Dossiers traités</small><b>'+s.n+'</b></div></div>';
- if(s.ev==="pal")h+=palH();if(s.ev==="fr")h+=frH();
+ if(s.ev==="pal")h+=palH();if(s.ev==="fr")h+=frH();if(s.ev==="court")h+=courtH();
  if(s.ev==="cor")h+='<section><h2>Décision</h2><p>Un client vous glisse une enveloppe de 400 000 FCFA pour « faciliter » la présentation de ses comptes.</p><button class="opt" data-a="cor1">Accepter l’enveloppe</button><button class="opt" data-a="cor0">Refuser</button></section>';
  h+=tabsH();
  if(s.tab===6)h+=ambH();
@@ -1795,7 +1844,40 @@ app.addEventListener("click",ev=>{
  else if(a==="dat")dep(s.ph.da||100000,+g);
  else if(a==="ln")loan(k);
  else if(a==="bk")bank(k);
+ else if(a==="buyCar"){
+  const car=CARS[k];if(!car||s.cash<car[1]||(s.cars||[]).some(x=>x.n===car[0]))return;
+  s.cash-=car[1];s.cars=s.cars||[];s.cars.push({n:car[0],v:car[2],p:car[1]});
+  note("Vous achetez une "+car[0]+" pour "+money(car[1])+". Bien visible dans votre profil.");
+  lim();
+ }
+ else if(a==="sellCar"){
+  if(!s.cars||!s.cars[k])return;
+  const car=s.cars[k];s.cash+=car.v;s.cars.splice(k,1);note("Vous vendez votre "+car.n+" pour "+money(car.v)+".");
+  lim();
+ }
+ else if(a==="buyInv"){
+  const opts=[["Parts de fonds UEMOA",500000],["Actions locales (BRVM)",1000000],["Immobilier locatif (part)",5000000]];
+  const iv=opts[k];if(!iv||s.cash<iv[1])return;
+  s.cash-=iv[1];s.inv=s.inv||[];s.inv.push({n:iv[0],v:iv[1],p:iv[1]});
+  note("Investissement : "+iv[0]+" pour "+money(iv[1])+". Suivez la valeur chaque semaine.");
+  lim();
+ }
+ else if(a==="sellInv"){
+  if(!s.inv||!s.inv[k])return;
+  const iv=s.inv[k];s.cash+=iv.v;s.inv.splice(k,1);note("Vous revendez "+iv.n+" pour "+money(iv.v)+".");
+  lim();
+ }
  else if(a==="ct")cont(+g,k);
+ else if(a==="bulkNews"){
+  if(s.ap<25||s.cash<30000)return;
+  const targets=s.ct.filter(c=>(c.g==="Famille"||c.g==="Ami")&&c.w!==s.day);
+  if(!targets.length)return;
+  s.ap-=25;s.cash-=30000;
+  targets.forEach(c=>{c.w=s.day;c.r=cl(c.r+5,0,100);c.m="Vous avez pris des nouvelles de tout le monde : "+c.n+" est content(e)."});
+  s.md=cl(s.md+3,0,100);
+  note("Vous avez pris des nouvelles de toute la famille et des amis (−25 énergie, −30 000 FCFA). Relations renforcées.");
+  lim();
+ }
  else if(a==="dp")dpset(g,k);
  else if(a==="dtg")dptg(g,k);
  else if(a==="dok")dok();
