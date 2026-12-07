@@ -294,13 +294,13 @@ const QU=[["Abobo",0,14,12000],["Yopougon",0,12,14000],["Treichville",0,5,20000]
 const BD=["Aucune","Barbe de 3 jours","Bouc","Barbe courte","Barbe pleine","Moustache","Collier de barbe"];
 const dk=(h,a)=>"#"+[1,3,5].map(i=>Math.round(parseInt(h.substr(i,2),16)*(1-a)).toString(16).padStart(2,"0")).join("");
 const PA=["cg","cr","crt","c2","cp","q","mv","nf","ot","oc","bs","hs"];
-const SN=["Koffi","Aïcha","Yao","Mariam","Séka","Fatou","Brou","Adjoua","Ouattara","Konaté","Aka","N’Dri","Kra","Zadi","Gnahoré","Bintou"];
+const SN=["Yessoh","Aïcha","Yao","Yann-Naomi","Séka","Fatou","Brou","Adjoua","Ouattara","Konaté","Aka","Habib","Kra","Zadi","Gnahoré","Bintou"];
 const CAB=[
 {n:"Cabinet Konan & Fils",q:"Abobo",sz:0,pr:20,rq:0,sal:.8,sv:1,lr:1,chef:"M. Konan",cm:""},
 {n:"Cabinet Traoré Expertise",q:"Yopougon",sz:0,pr:25,rq:0,sal:.85,sv:1.05,lr:1,chef:"Mme Traoré",cm:""},
 {n:"Cabinet Kouassi & Associés",q:"Treichville",sz:0,pr:30,rq:0,sal:.9,sv:1,lr:1,chef:"M. Kouassi",cm:""},
-{n:"Fiduciaire Les Lagunes",q:"Marcory",sz:0,pr:35,rq:6,sal:1,sv:1.1,lr:1.05,chef:"Mme Bamba",cm:""},
-{n:"Cabinet Diomandé Audit",q:"Cocody",sz:1,pr:50,rq:15,sal:1.1,sv:1.15,lr:1.1,chef:"M. Diomandé",cm:"Mme Coulibaly"},
+{n:"Fiduciaire Les Lagunes",q:"Marcory",sz:0,pr:35,rq:6,sal:1,sv:1.1,lr:1.05,chef:"Mme Lakpe",cm:""},
+{n:"Cabinet CLS Audit & Conseils",q:"Cocody",sz:1,pr:50,rq:15,sal:1.1,sv:1.15,lr:1.1,chef:"M. Sery",cm:"Mme Coulibaly"},
 {n:"Afrique Compta Conseil",q:"Plateau",sz:1,pr:55,rq:22,sal:1.15,sv:1.2,lr:1.1,chef:"Mme Ouédraogo",cm:"M. Sangaré"},
 {n:"Expertise Yao & Partners",q:"Deux-Plateaux",sz:1,pr:60,rq:28,sal:1.2,sv:1.25,lr:1.15,chef:"M. Yao",cm:"Mme Gnagne"},
 {n:"Cabinet N’Guessan Fiscalité",q:"Cocody",sz:1,pr:58,rq:30,sal:1.2,sv:1.3,lr:1.15,chef:"M. N’Guessan",cm:"Mme Soro"},
@@ -339,7 +339,7 @@ const PERS=[["Maman","Famille",80],["Séry (grand frère)","Famille",65],["Tanti
 const TZ=["Alors, on ne répond plus aux anciens ? 😅","Toujours au bureau jusqu’à minuit, l’expert-comptable ?","On te voit moins : le travail t’a avalé ?","J’ai parlé de toi à un ami : il cherche un bon comptable.","C’est quand le prochain repas en famille ? On t’attend !","Tu as vu les nouvelles ? Il paraît que les barèmes changent…","Alors, l’expert-comptable, tu as oublié ta famille ?","On t’a vu en costume… tu te prends pour le président ?","Toujours dans tes bilans ? Réponds-moi, j’ai une blague !","Tu comptes l’argent des autres, mais le tien, tu le comptes aussi ?","Les chiffres, ça ne remplace pas un bon maquis !","Quand est-ce que tu m’invites à manger ?","J’ai dit à tout le quartier que tu es bientôt expert-comptable. Ne me fais pas honte !"];
 const DR={4:.0035,8:.0045,12:.0055};
 const CARS=[["Toyota Yaris d’occasion",2500000,1800000],["Hyundai i10 neuve",4500000,3200000],["Toyota Corolla",8500000,6000000],["Mercedes Classe A",18000000,12000000],["Range Rover Sport",45000000,28000000],["Porsche Cayenne",75000000,45000000]];
-const LAWYERS=[["Me. Koné (débutant)",50000,35],["Me. Traoré (confirmé)",150000,55],["Me. Ouattara (spécialiste OHADA)",350000,75],["Me. Diallo (pénaliste renommé)",800000,90],["Me. International Partners",2000000,95]];
+const LAWYERS=[["Me. Koné (débutant)",50000,35],["Me. Traoré (confirmé)",150000,55],["Me. Ouattara (spécialiste OHADA)",750000,75],["Me. Diallo (pénaliste renommé)",900000,90],["Me. International Partners",8000000,95]];
 const APPS=[["ctc","📇","Contacts","#34c759"],["msg","💬","Messages","#30b0c7"],["bnk","🏦","Banque","#2f6b5e"],["job","💼","Offres et emploi","#ff9f0a"],["act","🎯","Activité","#af52de"],["per","👤","Perso","#5856d6"],["car","📈","Carrière","#ff375f"],["cls","🏆","Classement","#c9a227"],["jrn","📰","Journal","#8e8e93"]];
 function orgOf(i){
  const c=CAB[i],o=[];
@@ -634,7 +634,7 @@ function showAuth(mode,msg,good){
   hideOv();setSt(AC.d?"pending":"ok");render();loadNews(true);
   if(AC.d)push();
  });
- showOv([h("h1",{text:"Expert-comptable stagiaire"}),h("p",{class:"mut",text:"Connectez-vous pour sauvegarder votre carrière en ligne et la retrouver sur tous vos appareils."}),tabs,f,supportBlock()]);
+ showOv([h("h1",{text:"Mon Expert By 4rl"}),h("p",{class:"mut",text:"Connectez-vous pour sauvegarder votre carrière en ligne et la retrouver sur tous vos appareils."}),tabs,f,supportBlock()]);
 }
 
 function showForgot(em0){
@@ -1448,7 +1448,7 @@ function ctcH(){
   return h;
  }
  let h="";
- if(s.job>=0){h+='<h3>Organigramme · '+CAB[s.job].n+'</h3>';s.ct.forEach((c,i)=>{if(c.g==="Cabinet")h+=ctRow(c,i)});h+='<p class="mut">Vous : expert-comptable stagiaire, au bas de l’organigramme.</p>'}
+ if(s.job>=0){h+='<h3>Organigramme · '+CAB[s.job].n+'</h3>';s.ct.forEach((c,i)=>{if(c.g==="Cabinet")h+=ctRow(c,i)});h+='<p class="mut">Vous : Comptable dans une firme.</p>'}
  else h+='<h3>Cabinet</h3><p class="mut">Sans cabinet : ni chef ni collègues. Cherchez un poste dans Emplois.</p>';
  h+='<h3>Famille</h3>';s.ct.forEach((c,i)=>{if(c.g==="Famille")h+=ctRow(c,i)});
  const fam=s.ct.filter(c=>c.g==="Famille"||c.g==="Ami"),canBulk=fam.some(c=>c.w!==s.day);
